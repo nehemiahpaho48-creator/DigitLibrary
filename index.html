@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Digital Library</title>
+    <!-- Modern Typeface -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="notifications"></div>
+
+    <header id="navbar" class="hidden">
+        <div class="logo">NEXUS<span>Lib</span></div>
+        <nav>
+            <a href="#" data-route="catalog" class="active">Catalog</a>
+            <a href="#" data-route="profile">Profile & History</a>
+            <a href="#" id="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <main id="app">
+        <!-- Content gets injected here -->
+    </main>
+
+    <!-- VIEWS TEMPLATES -->
+
+    <!-- Login View -->
+    <template id="tpl-login">
+        <div class="login-container">
+            <div class="glass-card login-card">
+                <h1>Welcome Back</h1>
+                <p>Enter your credentials to access the library</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                    <div class="test-creds">Test User: johndoe / password123</div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- Catalog View -->
+    <template id="tpl-catalog">
+        <div class="page-container fade-in">
+            <div class="page-header">
+                <h2>Digital Catalog</h2>
+                <p>Discover your next great read.</p>
+            </div>
+            <div class="books-grid" id="catalog-grid">
+                <!-- Books injected here -->
+            </div>
+        </div>
+    </template>
+
+    <!-- Book Card Component (Used inside Catalog) -->
+    <template id="tpl-book-card">
+        <div class="book-card glass-card">
+            <div class="book-cover">
+                <img src="" alt="Book Cover" loading="lazy">
+                <div class="book-badge"></div>
+            </div>
+            <div class="book-info">
+                <h3 class="book-title"></h3>
+                <p class="book-author"></p>
+                <button class="btn btn-outline btn-details">View Details</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Book Details View -->
+    <template id="tpl-book-details">
+        <div class="page-container fade-in">
+            <button class="btn btn-text" data-route="catalog">← Back to Catalog</button>
+            <div class="details-container glass-card">
+                <div class="details-graphic">
+                    <img src="" alt="Book Cover" class="detail-cover">
+                </div>
+                <div class="details-content">
+                    <h2 class="detail-title"></h2>
+                    <h4 class="detail-author"></h4>
+                    <div class="detail-stats">
+                        <div class="stat"><span class="label">Total Copies:</span> <span class="val total-val"></span></div>
+                        <div class="stat"><span class="label">Available:</span> <span class="val avail-val"></span></div>
+                    </div>
+                    <div class="detail-desc"></div>
+                    <div class="detail-actions">
+                        <button class="btn btn-primary btn-borrow" style="display:none;">Borrow Book</button>
+                        <button class="btn btn-secondary btn-return" style="display:none;">Return Book</button>
+                        <p class="status-message"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Profile View -->
+    <template id="tpl-profile">
+        <div class="page-container fade-in">
+            <div class="profile-header glass-card">
+                <div class="avatar"><span id="user-initial">u</span></div>
+                <div class="user-info">
+                    <h2 id="user-fullname">User Name</h2>
+                    <p id="user-handle">@username</p>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h3>My Library History</h3>
+                <div class="history-list" id="history-list">
+                    <!-- History items injected here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-history-item">
+        <div class="history-item glass-card">
+            <img src="" alt="Cover" class="hist-img">
+            <div class="hist-details">
+                <h4 class="hist-title"></h4>
+                <p class="hist-author"></p>
+                <div class="hist-dates"></div>
+            </div>
+            <div class="hist-status"></div>
+        </div>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
